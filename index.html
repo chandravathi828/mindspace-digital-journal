@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindSpace - My Digital Journal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">✦ MindSpace</div>
+            <p class="side-label">MENU</p>
+
+            <nav>
+                <button class="nav-btn active" data-view="home">🏠 Dashboard</button>
+                <button class="nav-btn" data-view="write">✍️ Write Journal</button>
+                <button class="nav-btn" data-view="entries">📖 My Entries</button>
+                <button class="nav-btn" data-view="gratitude">💗 Gratitude</button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <p>Take a breath.</p>
+                <p>You're doing better than you think. 🌷</p>
+            </div>
+        </aside>
+
+        <!-- Main content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <p class="date-text" id="todayDate"></p>
+                    <h2>Welcome to your safe space ✨</h2>
+                </div>
+                <button id="themeToggle" class="theme-btn">🌙</button>
+            </header>
+
+            <!-- Dashboard -->
+            <section class="view active" id="home">
+                <div class="welcome-card">
+                    <div>
+                        <p class="small-heading">YOUR PERSONAL JOURNAL</p>
+                        <h1>A little space for<br>your thoughts.</h1>
+                        <p>Write freely. Feel deeply. Grow gently.</p>
+                        <button class="primary-btn" data-go="write">
+                            Write today's journal →
+                        </button>
+                    </div>
+                    <div class="welcome-icon">🌸</div>
+                </div>
+
+                <div class="stats">
+                    <div class="stat-card">
+                        <span>📚</span>
+                        <p>Total Entries</p>
+                        <h2 id="totalEntries">0</h2>
+                    </div>
+                    <div class="stat-card">
+                        <span>💗</span>
+                        <p>Gratitude Notes</p>
+                        <h2 id="totalGratitude">0</h2>
+                    </div>
+                    <div class="stat-card">
+                        <span>🌱</span>
+                        <p>Days Journaled</p>
+                        <h2 id="daysJournaled">0</h2>
+                    </div>
+                </div>
+
+                <div class="section-heading">
+                    <h2>Your recent memories</h2>
+                    <button class="text-btn" data-go="entries">View all →</button>
+                </div>
+
+                <div id="recentEntries" class="entry-grid"></div>
+
+                <div class="quote-card">
+                    <span>☁️ A LITTLE REMINDER</span>
+                    <h3>"You don't have to have everything figured out today."</h3>
+                    <p>One day at a time. One step at a time.</p>
+                </div>
+            </section>
+
+            <!-- Write Journal -->
+            <section class="view" id="write">
+                <div class="page-heading">
+                    <h1>Write your heart out ✍️</h1>
+                    <p>This space is yours. Be honest, be yourself.</p>
+                </div>
+
+                <form id="journalForm" class="journal-form">
+                    <label for="entryTitle">Journal title</label>
+                    <input id="entryTitle" type="text"
+                           placeholder="Give your day a title..." required>
+
+                    <label for="entryDate">Date</label>
+                    <input id="entryDate" type="date" required>
+
+                    <label>How are you feeling today?</label>
+                    <div class="mood-options">
+                        <label><input type="radio" name="mood" value="Happy" checked><span>😊<small>Happy</small></span></label>
+                        <label><input type="radio" name="mood" value="Calm"><span>😌<small>Calm</small></span></label>
+                        <label><input type="radio" name="mood" value="Sad"><span>😔<small>Sad</small></span></label>
+                        <label><input type="radio" name="mood" value="Anxious"><span>😟<small>Anxious</small></span></label>
+                        <label><input type="radio" name="mood" value="Excited"><span>🤩<small>Excited</small></span></label>
+                    </div>
+
+                    <label for="entryContent">Your thoughts</label>
+                    <textarea id="entryContent" rows="9"
+                              placeholder="Dear diary, today I..." required></textarea>
+
+                    <button type="submit" class="primary-btn" id="saveBtn">
+                        💾 Save Journal
+                    </button>
+                    <button type="button" class="cancel-btn" id="cancelEdit" hidden>
+                        Cancel editing
+                    </button>
+                </form>
+            </section>
+
+            <!-- All Entries -->
+            <section class="view" id="entries">
+                <div class="page-heading">
+                    <h1>My Journal Entries 📖</h1>
+                    <p>Your memories, all in one place.</p>
+                </div>
+
+                <div class="search-area">
+                    <input type="search" id="searchInput"
+                           placeholder="🔍 Search your memories...">
+                    <input type="date" id="filterDate" aria-label="Filter entries by date">
+                </div>
+
+                <div id="allEntries" class="entry-grid"></div>
+            </section>
+
+            <!-- Gratitude -->
+            <section class="view" id="gratitude">
+                <div class="page-heading">
+                    <h1>Gratitude Corner 💗</h1>
+                    <p>Small things can make a beautiful life.</p>
+                </div>
+
+                <div class="gratitude-card">
+                    <h2>What are you thankful for today?</h2>
+                    <p>Write down the little things that made you smile.</p>
+
+                    <form id="gratitudeForm">
+                        <input id="gratitudeInput" type="text"
+                               placeholder="I am grateful for..." required>
+                        <button class="primary-btn" type="submit">+ Add Note</button>
+                    </form>
+
+                    <div id="gratitudeList"></div>
+                </div>
+            </section>
+
+            <footer>Made with 💗 for your peaceful moments | MindSpace</footer>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
